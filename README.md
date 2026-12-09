@@ -2,6 +2,10 @@
 
 An experimental LoRaWAN Class A firmware for the Makerfabs LoRa Soil Moisture Sensor V3, tested on a commercial PCB marked V1.2 with an ATmega328P and an 868 MHz SX127x radio. It sends soil moisture, air temperature, air humidity and supply voltage to The Things Stack using OTAA. A JavaScript uplink decoder and Home Assistant setup notes are included.
 
+![Makerfabs V3 sensor showing the electronics, probe and battery holder](https://raw.githubusercontent.com/Makerfabs/Lora-Soil-Moisture-Sensor/ee036be9beb0410899fab193546eb7ed26a1e751/V3/md_pic/front.jpg)
+
+*Makerfabs V3 sensor and battery holder. Image: [Makerfabs V3 repository](https://github.com/Makerfabs/Lora-Soil-Moisture-Sensor/tree/master/V3).*
+
 > **Before publishing:** the supplied `I2C_AHT10` files were copied from Tamadite's forum post and closely resemble SparkFun's AHT20 library. The forum copy does not identify a license. Confirm redistribution rights and preserve all required attribution and license notices before making this repository public. Do not assume that this entire repository is MIT-licensed.
 
 ## Hardware and limitations
@@ -18,6 +22,10 @@ An experimental LoRaWAN Class A firmware for the Makerfabs LoRa Soil Moisture Se
 ## Requirements
 
 PlatformIO Core or IDE, an AVRDUDE installation, a 3.3 V USB-to-UART adapter compatible with the board's J1 header, a suitable antenna, and a reachable LoRaWAN gateway. The tested host used PlatformIO Core 6.2.0 and AVRDUDE 7.1. Confirm the actual port (`/dev/ttyUSB0` below is only an example) and board pinout before connecting.
+
+![Makerfabs V3 sensor connected to a USB-to-serial adapter](https://www.makerfabs.com/image/wiki_image/2023-01-01_18_28_03_0.jpg)
+
+*Example programming connection. Image: [Makerfabs V3 wiki](https://wiki.makerfabs.com/Lora_Soil_Moisture_Sensor_V3.html). Verify the adapter orientation, pinout and 3.3 V setting for your own hardware.*
 
 Dependencies are fixed in `platformio.ini`: Atmel AVR platform 5.1.0, MCCI LMIC 4.0.0 at commit `48f04f1413a7f10bf52d979fe01c4d00911100d8`, and Low-Power 1.81.0. The platform resolves the Arduino AVR framework and toolchain; for strict long-term reproducibility preserve the resolved package versions too.
 
@@ -90,6 +98,10 @@ The unconfirmed FPort 1 uplink contains nine bytes, little-endian for multibyte 
 For example `10 3b 03 73 05 95 23 a4 0c` decodes to 16%, ADC 827, 13.95 °C, 91.09% RH and 3.236 V. The voltage is the MCU supply estimated from the internal bandgap. With a USB adapter or a regulator it is **not necessarily the cell voltage**; the bandgap varies between chips and needs calibration against a multimeter. AHT10 measures ambient air, not soil temperature.
 
 ## Calibrate the soil probe
+
+![Makerfabs diagram of the V3 capacitive soil sensing circuit](https://www.makerfabs.com/image/wiki_image/2023-01-01_17_34_17_0.jpg)
+
+*The V3 MCU generates the probe waveform and reads the filtered signal through the ADC. Image: [Makerfabs V3 wiki](https://wiki.makerfabs.com/Lora_Soil_Moisture_Sensor_V3.html#41-circuit).*
 
 1. With the intended power supply, place the clean, fully dry probe in air without touching its sensing area; record `soil_adc` from the serial log or TTN.
 2. Immerse only the area marked for soil in water, keeping electronics, connectors and antenna dry. Wait for a stable reading and record `soil_adc` again.
