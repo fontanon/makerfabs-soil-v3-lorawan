@@ -122,6 +122,13 @@ For example `10 3b 03 73 05 95 23 a4 0c` decodes to 16%, ADC 827, 13.95 °C, 91.
 
 The TTN `decoded_payload` supplies numeric fields. The [Home Assistant The Things Network integration](https://www.home-assistant.io/integrations/thethingsnetwork/) can create entities from decoded fields when configured with its required storage integration; other integrations may require explicit mappings. Configure units °C, % RH, % soil moisture and V for the respective values; ADC is unitless. Exact entity IDs depend on the integration and installation. Avoid assuming that a linear voltage-to-percent conversion accurately represents battery state, especially with a regulator. Test unavailable states and stale data before using any irrigation automation.
 
+## Future work
+
+- Evaluate deep sleep between transmissions, preserving LMIC timing and radio receive windows, and measure current and battery life on actual hardware before claiming an improvement.
+- Investigate measurement of the actual battery voltage when powered through a regulator. The existing `battery_voltage` field reports the MCU supply and is not necessarily the cell voltage; calibrate the bandgap reference against a multimeter.
+- Verify reliability across long-running operation, power interruptions, rejoin attempts, and sensor failures. Confirm that reconnects and repeated joins remain compatible with the selected LoRaWAN version and network policies.
+- Pin and test all resolved toolchain and framework package versions in a clean environment to improve build reproducibility.
+
 ## References and attribution
 
 - [Makerfabs V3 product and wiki](https://wiki.makerfabs.com/Lora_Soil_Moisture_Sensor_V3.html); [manufacturer repository and V3 firmware](https://github.com/Makerfabs/Lora-Soil-Moisture-Sensor/tree/master/V3).
