@@ -2,7 +2,7 @@
 
 An experimental LoRaWAN Class A firmware for the Makerfabs LoRa Soil Moisture Sensor V3, tested on a commercial PCB marked V1.2 with an ATmega328P and an 868 MHz SX127x radio. It sends soil moisture, air temperature, air humidity and supply voltage to The Things Stack using OTAA. A JavaScript uplink decoder and Home Assistant setup notes are included.
 
-![Makerfabs V3 sensor showing the electronics, probe and battery holder](https://raw.githubusercontent.com/Makerfabs/Lora-Soil-Moisture-Sensor/ee036be9beb0410899fab193546eb7ed26a1e751/V3/md_pic/front.jpg)
+![Makerfabs V3 sensor showing the electronics, probe and battery holder](docs/images/makerfabs-v3.jpg)
 
 *Makerfabs V3 sensor and battery holder. Image: [Makerfabs V3 repository](https://github.com/Makerfabs/Lora-Soil-Moisture-Sensor/tree/master/V3).*
 
@@ -23,7 +23,7 @@ An experimental LoRaWAN Class A firmware for the Makerfabs LoRa Soil Moisture Se
 
 PlatformIO Core or IDE, an AVRDUDE installation, a 3.3 V USB-to-UART adapter compatible with the board's J1 header, a suitable antenna, and a reachable LoRaWAN gateway. The tested host used PlatformIO Core 6.2.0 and AVRDUDE 7.1. Confirm the actual port (`/dev/ttyUSB0` below is only an example) and board pinout before connecting.
 
-![Makerfabs V3 sensor connected to a USB-to-serial adapter](https://www.makerfabs.com/image/wiki_image/2023-01-01_18_28_03_0.jpg)
+![Makerfabs V3 sensor connected to a USB-to-serial adapter](docs/images/usb-adapter.jpg)
 
 *Example programming connection. Image: [Makerfabs V3 wiki](https://wiki.makerfabs.com/Lora_Soil_Moisture_Sensor_V3.html). Verify the adapter orientation, pinout and 3.3 V setting for your own hardware.*
 
@@ -99,7 +99,7 @@ For example `10 3b 03 73 05 95 23 a4 0c` decodes to 16%, ADC 827, 13.95 °C, 91.
 
 ## Calibrate the soil probe
 
-![Makerfabs diagram of the V3 capacitive soil sensing circuit](https://www.makerfabs.com/image/wiki_image/2023-01-01_17_34_17_0.jpg)
+![Makerfabs diagram of the V3 capacitive soil sensing circuit](docs/images/soil-sensing-circuit.jpg)
 
 *The V3 MCU generates the probe waveform and reads the filtered signal through the ADC. Image: [Makerfabs V3 wiki](https://wiki.makerfabs.com/Lora_Soil_Moisture_Sensor_V3.html#41-circuit).*
 
