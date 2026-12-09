@@ -37,7 +37,7 @@ PlatformIO Core or IDE, an AVRDUDE installation, a 3.3 V USB-to-UART adapter com
 
 *Example programming connection. Image: [Makerfabs V3 wiki](https://wiki.makerfabs.com/Lora_Soil_Moisture_Sensor_V3.html). Verify the adapter orientation, pinout and 3.3 V setting for your own hardware.*
 
-Dependencies are fixed in `platformio.ini`: Atmel AVR platform 5.1.0, Arduino AVR framework 5.2.0, AVR toolchain 1.70300.191015 (GCC 7.3.0), MCCI LMIC 4.0.0 at commit `48f04f1413a7f10bf52d979fe01c4d00911100d8`, and Low-Power 1.81.0. The tested PlatformIO Core version was 6.2.0; it is installed separately and is not pinned by this project. A clean-environment build remains to be verified.
+Dependencies are fixed in `platformio.ini`: Atmel AVR platform 5.1.0, Arduino AVR framework 5.2.0, AVR toolchain 1.70300.191015 (GCC 7.3.0), MCCI LMIC 4.0.0 at commit `48f04f1413a7f10bf52d979fe01c4d00911100d8`, and Low-Power 1.81.0. A build from tracked files and an empty PlatformIO package directory succeeded on Linux with PlatformIO Core 6.2.0 and example credentials. PlatformIO Core is installed separately and is not pinned by this project; this check does not establish byte-for-byte identical builds on other systems.
 
 ## Back up the original firmware first
 
@@ -127,7 +127,7 @@ The TTN `decoded_payload` supplies numeric fields. The [Home Assistant The Thing
 - Evaluate deep sleep between transmissions, preserving LMIC timing and radio receive windows, and measure current and battery life on actual hardware before claiming an improvement.
 - Investigate measurement of the actual battery voltage when powered through a regulator. The existing `battery_voltage` field reports the MCU supply and is not necessarily the cell voltage; calibrate the bandgap reference against a multimeter.
 - Verify reliability across long-running operation, power interruptions, rejoin attempts, and sensor failures. Confirm that reconnects and repeated joins remain compatible with the selected LoRaWAN version and network policies.
-- Test the pinned toolchain and framework versions with PlatformIO Core 6.2.0 in a clean environment to improve build reproducibility.
+- Test reproducibility on other operating systems and verify whether builds with identical inputs are byte-for-byte identical.
 
 ## References and attribution
 
