@@ -1,0 +1,4 @@
+.env
+include/secrets.h
+.pio/
+backup/
