@@ -1,4 +1,9 @@
 .env
+.env.*
+!.env.template
 include/secrets.h
 .pio/
 backup/
+*.hex
+*.bin
+*.elf
