@@ -8,6 +8,16 @@ An experimental LoRaWAN Class A firmware for the Makerfabs LoRa Soil Moisture Se
 
 > **Before publishing:** the supplied `I2C_AHT10` files were copied from Tamadite's forum post and closely resemble SparkFun's AHT20 library. The forum copy does not identify a license. Confirm redistribution rights and preserve all required attribution and license notices before making this repository public. Do not assume that this entire repository is MIT-licensed.
 
+## License
+
+Original project contributions are offered under the [MIT License](LICENSE),
+subject to any applicable third-party rights. This license does not grant
+rights to third-party material. The redistribution terms for
+`src/I2C_AHT10.cpp`, `src/I2C_AHT10.h`, and the Makerfabs images in
+`docs/images/` have not been established. Dependencies retain their own
+licenses. Resolve these rights before publishing the repository, including its
+Git history.
+
 ## Hardware and limitations
 
 - ATmega328P, 8 MHz, 3.3 V; Arduino Pro Mini compatible bootloader, STK500 v1 at 57600 baud on the tested board.
